@@ -1,0 +1,12 @@
+{
+  "name": "gitlab-lab",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [8929],
+  "portsAttributes": {
+    "8929": { "label": "GitLab", "onAutoForward": "notify", "visibility": "private" }
+  },
+  "postStartCommand": "bash start-gitlab.sh"
+}
