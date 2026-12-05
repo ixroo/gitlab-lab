@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -uo pipefail
+timeout 90 bash -c 'until docker info >/dev/null 2>&1; do sleep 2; done' || true
 EXT="https://${CODESPACE_NAME}-8929.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}"
 docker rm -f gitlab >/dev/null 2>&1 || true
 docker run -d --name gitlab -p 8929:8929 \

@@ -4,6 +4,8 @@
   "features": {
     "ghcr.io/devcontainers/features/docker-in-docker:2": {}
   },
+  "privileged": true,
+  "runArgs": ["--privileged"],
   "forwardPorts": [8929],
   "portsAttributes": {
     "8929": { "label": "GitLab", "onAutoForward": "notify", "visibility": "private" }
